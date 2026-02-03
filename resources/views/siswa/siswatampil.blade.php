@@ -12,7 +12,7 @@
 
     <nav class="navbar navbar-dark bg-primary mb-4">
         <div class="container">
-            <span class="navbar-brand mb-0 h1">Sistem Data Siswa</span>
+            <span class="navbar-brand mb-0 h1">📚 Sistem Perpustakaan</span>
         </div>
     </nav>
 
@@ -24,7 +24,6 @@
 
             <div class="card-body">
 
-                <!-- TOMBOL TAMBAH SISWA -->
                 <div class="d-flex justify-content-end mb-3">
                     <a href="/siswa/tambah" class="btn btn-primary">
                         + Tambah Siswa
@@ -34,6 +33,7 @@
                 <table class="table table-bordered table-striped table-hover align-middle text-center">
                     <thead class="table-primary">
                         <tr>
+                            <th>ID</th>
                             <th>NIS</th>
                             <th>Nama</th>
                             <th>Kelas</th>
@@ -43,19 +43,20 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($datasiswa as $ds)
+                        @foreach($siswa as $ds)
                         <tr>
+                            <td>{{ $ds->id_siswa }}</td>
                             <td>{{ $ds->nis }}</td>
-                            <td>{{ $ds->nama }}</td>
+                            <td>{{ $ds->nama_siswa }}</td>
                             <td>{{ $ds->kelas }}</td>
                             <td>{{ $ds->alamat }}</td>
-                            <td>{{ $ds->hp }}</td>
+                            <td>{{ $ds->hp_siswa }}</td>
                             <td>
-                                <a href="{{ route('siswa.edit', $ds->nis) }}" class="btn btn-sm btn-warning">
+                                <a href="{{ route('siswa/siswaedit', $ds->id_siswa) }}" class="btn btn-sm btn-warning">
                                     Edit
                                 </a>
 
-                                <form action="{{ route('siswa.destroy', $ds->nis) }}" 
+                                <form action="{{ route('siswa.destroy', $ds->id_siswa) }}" 
                                     method="POST" 
                                     class="d-inline"
                                     onsubmit="return confirm('Yakin mau hapus siswa ini?')">
@@ -75,7 +76,7 @@
         </div>
     </div>
 
-    <script src="{{ asset('bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
 </body>
 
 </html>

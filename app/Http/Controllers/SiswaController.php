@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SiswaModel;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -9,52 +10,62 @@ class SiswaController extends Controller
 {
     public function siswatampil()
     {
-        $datasiswa = DB::table('tbl_siswa')->get();
-        return view('siswa/siswatampil', ['datasiswa' => $datasiswa]);
+        $datasiswa = SiswaModel::all();
+
+        return view('siswa/siswatampil', ['siswa' => $datasiswa]);
     }
 
     public function tambah()
     {
-        return view('siswa/tambah');
+        return view('siswa/siswatambah');
     }
 
-    public function tambahaksi(Request $tambah)
+    public function tambahaksi(Request $request)
     {
-        DB::table('tbl_siswa')->insert(
-            [
-                'nis' => $tambah->nis,
-                'nama' => $tambah->nama,
-                'kelas' => $tambah->kelas,
-                'alamat' => $tambah->alamat,
-                'hp' => $tambah->hp
-            ]
-        );
 
-        return redirect('/siswa');
-    }
-
-    public function edit($nis)
-    {
-        $siswa = DB::table('tbl_siswa')->where('nis', $nis)->first();
-        return view('siswa/edit', ['siswa' => $siswa]);
-    }
-
-    public function update(Request $request, $nis)
-    {
-        DB::table('tbl_siswa')->where('nis', $nis)->update([
-            'nama' => $request->nama,
-            'kelas' => $request->kelas,
-            'alamat' => $request->alamat,
-            'hp' => $request->hp
+        SiswaModel::create([
+            'nis'        => $request->nis,
+            'nama_siswa' => $request->nama_siswa,
+            'kelas'      => $request->kelas,
+            'alamat'     => $request->alamat,
+            'hp_siswa'   => $request->hp_siswa,
         ]);
+
+
         return redirect('/siswa');
     }
 
-    public function destroy($nis)
+
+    public function edit($id_siswa)
     {
-        DB::table('tbl_siswa')->where('nis', $nis)->delete();
+        $siswa = SiswaModel::find($id_siswa);
+        return view('siswa/siswaedit', ['siswa' => $siswa]);
+    }
+
+    public function update($id_siswa, Request $request)
+    {
+        $request->validate([
+            'nama_siswa' => 'required',
+            'kelas'          => 'required',
+            'alamat'          => 'required',
+            'hp_siswa'          => 'required'
+        ]);
+
+        $siswa = SiswaModel::findOrFail($id_siswa);
+        $siswa->nama_siswa = $request->nama_siswa;
+        $siswa->kelas = $request->kelas;
+        $siswa->alamat = $request->alamat;
+        $siswa->hp_siswa = $request->hp_siswa;
+        $siswa->save();
         return redirect('/siswa');
     }
 
-    
+
+    public function destroy($id_siswa)
+    {
+        $siswa = SiswaModel::find($id_siswa);
+        $siswa->delete();
+
+        return redirect('/siswa');
+    }
 }
